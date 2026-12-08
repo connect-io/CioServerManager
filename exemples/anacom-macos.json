@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "activeProfile": "developpement",
+  "profiles": {
+    "developpement": {
+      "services": [
+        {
+          "id": "anacom-postgres",
+          "name": "AnaCom — PostgreSQL 18",
+          "enabled": true,
+          "autoStart": false,
+          "startOrder": 1,
+          "dependsOn": [],
+          "health": { "kind": "auto", "target": "", "intervalSecs": 10, "timeoutMs": 2000, "expectedStatus": [] },
+          "stopTimeoutSecs": 60,
+          "startTimeoutSecs": 60,
+          "systemService": { "manager": "homebrew", "name": "postgresql@18" },
+          "kind": "postgres",
+          "settings": {
+            "installDir": "/opt/homebrew/opt/postgresql@18",
+            "pgCtlPath": "",
+            "dataDir": "/opt/homebrew/var/postgresql@18",
+            "confPath": "",
+            "port": 5432,
+            "host": "127.0.0.1",
+            "database": "anacom",
+            "user": "",
+            "logFile": ""
+          }
+        },
+        {
+          "id": "anacom-4d-monoposte",
+          "name": "AnaCom — 4D monoposte",
+          "enabled": true,
+          "autoStart": false,
+          "startOrder": 2,
+          "dependsOn": [],
+          "health": { "kind": "auto", "target": "", "intervalSecs": 10, "timeoutMs": 2000, "expectedStatus": [] },
+          "stopTimeoutSecs": 120,
+          "startTimeoutSecs": 180,
+          "systemService": null,
+          "kind": "fourd",
+          "settings": {
+            "edition": "standalone",
+            "launchMode": "application",
+            "service": { "runAtLogin": true, "restartOnCrash": false, "windowsServiceName": "" },
+            "executablePath": "/Applications/4D 21.2/4D.app",
+            "structurePath": "/Users/remyscanu/Documents/GitHub/AnaCom/Project/AnaCom.4DProject",
+            "dataPath": "/Users/remyscanu/Documents/GitHub/AnaCom/Data/data.4DD",
+            "version": "",
+            "appServerPort": null,
+            "sqlPort": null,
+            "httpPort": 80,
+            "httpsPort": null,
+            "host": "127.0.0.1",
+            "openingMode": "",
+            "headless": false,
+            "skipOnStartup": false,
+            "userParam": "",
+            "extraArgs": "",
+            "shutdownUrl": ""
+          }
+        },
+        {
+          "id": "anacom-4d-server",
+          "name": "AnaCom — 4D Server",
+          "enabled": false,
+          "autoStart": false,
+          "startOrder": 2,
+          "dependsOn": [],
+          "health": { "kind": "auto", "target": "", "intervalSecs": 10, "timeoutMs": 2000, "expectedStatus": [] },
+          "stopTimeoutSecs": 120,
+          "startTimeoutSecs": 180,
+          "systemService": null,
+          "kind": "fourd",
+          "settings": {
+            "edition": "server",
+            "launchMode": "application",
+            "service": { "runAtLogin": true, "restartOnCrash": false, "windowsServiceName": "" },
+            "executablePath": "/Applications/4D 21.2/4D Server.app",
+            "structurePath": "/Users/remyscanu/Documents/GitHub/AnaCom/Project/AnaCom.4DProject",
+            "dataPath": "/Users/remyscanu/Documents/GitHub/AnaCom/Data/data.4DD",
+            "version": "",
+            "appServerPort": 19813,
+            "sqlPort": null,
+            "httpPort": 80,
+            "httpsPort": null,
+            "host": "127.0.0.1",
+            "openingMode": "",
+            "headless": false,
+            "skipOnStartup": false,
+            "userParam": "",
+            "extraArgs": "",
+            "shutdownUrl": ""
+          }
+        },
+        {
+          "id": "anacom-web",
+          "name": "AnaCom — Web (Next.js)",
+          "enabled": true,
+          "autoStart": false,
+          "startOrder": 3,
+          "dependsOn": ["anacom-postgres"],
+          "health": { "kind": "http", "target": "http://127.0.0.1:3000/", "intervalSecs": 10, "timeoutMs": 5000, "expectedStatus": [] },
+          "stopTimeoutSecs": 30,
+          "startTimeoutSecs": 120,
+          "systemService": null,
+          "kind": "node",
+          "settings": {
+            "nodePath": "/Users/remyscanu/.nvm/versions/node/v22.22.3/bin/node",
+            "projectDir": "/Users/remyscanu/Documents/GitHub/AnaCom/webVersion",
+            "command": "npm run dev",
+            "workingDir": "",
+            "port": 3000,
+            "host": "",
+            "env": [],
+            "envFile": "",
+            "mode": "development",
+            "restartOnCrash": false,
+            "maxRestarts": 5
+          }
+        }
+      ]
+    },
+    "test": { "services": [] },
+    "production": { "services": [] }
+  },
+  "general": {
+    "theme": "system",
+    "postgresModuleEnabled": true,
+    "autostartServicesOnLaunch": false,
+    "launchAtLogin": false,
+    "minimizeToTray": true,
+    "stopServicesOnExit": false,
+    "notifications": true,
+    "monitorIntervalMs": 2000,
+    "logRotateSizeMb": 10,
+    "logRotateKeep": 5,
+    "editorPath": ""
+  }
+}
